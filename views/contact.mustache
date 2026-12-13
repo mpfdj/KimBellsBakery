@@ -37,13 +37,7 @@
                         </label>
                     </div>
 
-                    <input type="hidden" name="form_timestamp" id="form_timestamp" value="">
-
-                    <script>
-                        document.getElementById('form_timestamp').value = Math.floor(Date.now() / 1000);
-                    </script>
-
-
+                    <input type="hidden" name="form_timestamp" id="form_timestamp" value="{{ form_timestamp }}">
 
                     <div class="form-row">
                         <div class="form-group">

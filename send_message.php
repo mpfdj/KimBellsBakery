@@ -41,10 +41,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // 🔍 TIMESTAMP CHECK
     // ============================================================
     // Check of het formulier niet te snel is ingevuld (minder dan 3 seconden)
-    if (isset($_POST['form_timestamp']) && (time() - $_POST['form_timestamp']) < 3) {
+
+    $logFile       = '/home2/mieldeja/logs/send_message.log';
+    $formTimestamp = filter_input(INPUT_POST, 'form_timestamp', FILTER_VALIDATE_INT);
+    $currentTime   = time();
+    $date          = date('Y-m-d H:i:s');
+
+    $isValid = ($formTimestamp !== false && $formTimestamp !== null);
+    $diff    = $isValid ? ($currentTime - $formTimestamp) : 'ONGELDIG';
+    $status  = (!$isValid || $diff < 3) ? 'GEBLOKKEERD' : 'OK';
+
+    $ip       = $_SERVER['REMOTE_ADDR'] ?? 'onbekend';
+    $logEntry = "[{$date}] [{$status}] IP: {$ip} | form_timestamp: " . ($formTimestamp ?: 'geen') . " | time: {$currentTime} | diff: {$diff}\n";
+    error_log($logEntry, 3, $logFile);
+
+    if ($status === 'GEBLOKKEERD') {
         header("Location: contact.php?status=error&message=" . urlencode("Formulier is te snel ingevuld."));
         exit;
     }
+
+
 
 
     // ============================================================

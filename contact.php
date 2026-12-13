@@ -12,5 +12,6 @@ $m = new Mustache_Engine([
 ]);
 
 echo $m->render('contact', [
+    'form_timestamp' => time(),
     'year' => date('Y')
 ]);
